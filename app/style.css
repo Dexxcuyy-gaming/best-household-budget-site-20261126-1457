@@ -63,6 +63,9 @@ main#view { padding: 26px 20px 40px; }
 .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+/* Kartu jangan memaksa kolom grid melebar melebihi layar: tanpa ini, konten
+   terlebar (tabel transaksi) membuat dashboard bergeser mendatar di ponsel. */
+.grid-2 > *, .grid-3 > *, .grid-4 > * { min-width: 0; }
 .stat { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
 .stat .label { color: var(--muted); font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: .4px; }
 .stat .value { font-size: 28px; font-weight: 800; line-height: 1.15; margin-top: 4px; letter-spacing: -0.3px; }
